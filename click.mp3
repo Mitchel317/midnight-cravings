@@ -1,0 +1,291 @@
+const buttons = document.querySelectorAll(".add-to-cart");
+const cartItems = document.getElementById("cart-items");
+const totalDisplay = document.getElementById("total");
+const addSound = new Audio("sounds/add.mp3");
+const successSound = new Audio("sounds/success.mp3");
+const removeSound = new Audio("sounds/remove.mp3");
+const clickSound = new Audio("sounds/click.mp3");
+clickSound.volume = 0.4;
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+let count = 0;
+
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000);
+}
+
+function renderCart() {
+    cartItems.innerHTML = "";
+
+    total = 0;
+    count = 0;
+
+    cart.forEach(product => {
+
+        const item = document.createElement("li");
+        item.classList.remove("cart-item-anim");
+        void item.offsetWidth;
+        item.classList.add("cart-item-anim");
+
+        const subtotal = product.price * product.quantity;
+
+        item.innerHTML = `
+            ${product.name} x${product.quantity}
+            - Ksh ${subtotal}
+            <button class="remove-btn">Remove</button>
+        `;
+
+        cartItems.appendChild(item);
+
+        total += subtotal;
+        count += product.quantity;
+
+        const removeBtn = item.querySelector(".remove-btn");
+
+        removeBtn.addEventListener("click", () => {
+            removeSound.currentTime = 0;
+            removeSound.play();
+
+            product.quantity--;
+
+            if (product.quantity <= 0) {
+                cart = cart.filter(p => p.name !== product.name);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            renderCart();
+        });
+    });
+
+    totalDisplay.textContent = `Ksh ${total}`;
+    document.getElementById("cart-count").textContent = count;
+}
+
+renderCart();
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const itemName = button.dataset.name;
+        const itemPrice = Number(button.dataset.price);
+        
+        const existingItem = cart.find(
+            item => item.name === itemName
+        );
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                name: itemName,
+                price: itemPrice,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+        renderCart();
+
+        showToast(`${itemName} added to cart 🛒`);
+
+        addSound.currentTime = 0;
+        addSound.play();
+
+    });
+});
+
+const checkoutBtn = 
+document.getElementById("checkout-btn");
+
+const checkoutForm = 
+document.getElementById("checkout-form");
+console.log(checkoutBtn);
+console.log(checkoutForm);
+checkoutBtn.addEventListener("click", () => {
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+    checkoutForm.style.display = "block";
+});
+
+function isValidKenyanPhone(phone) {
+
+    const cleaned = phone.replace(/\s/g, "");
+
+    const pattern = /^(07\d{8}|01\d{8}|2547\d{8}|2541\d{8})$/;
+
+    return pattern.test(cleaned);
+}
+
+const placeOrder = document.getElementById("place-order");
+const receipt = document.getElementById("receipt");
+
+placeOrder.addEventListener("click", () => {
+    const name = document.getElementById("customer-name").value;
+    const phone = document.getElementById("customer-phone").value;
+    const location = document.getElementById("customer-location").value;
+    const modal = document.getElementById("success-modal");
+    const successDetails = document.getElementById("success-details");
+    const closeSuccess = document.getElementById("close-success");
+
+    let summary = "";
+
+    cart.forEach(item => {
+        summary += `${item.name} x${item.quantity}<br>`;
+    });
+
+    successDetails.innerHTML = `
+        <strong>Customer:</strong> ${name}<br>
+        <strong>Phone:</strong> ${phone}<br>
+        <strong>Location:</strong> ${location}<br><br>
+        <strong>Items:</strong><br>
+        ${summary}
+        <br>
+        <strong>Total: Ksh ${total}</strong>
+    `;
+
+    modal.style.display = "flex";
+
+    successSound.currentTime = 0;
+    successSound.play();
+
+    cart = [];
+    localStorage.removeItem("cart");
+    renderCart();
+
+    checkoutForm.style.display = "none";
+
+    closeSuccess.addEventListener("click", () => {
+    modal.style.display = "none";
+
+    });
+});
+
+
+setTimeout(() => {
+    receipt.classList.add("hidden");
+}, 5000);
+
+function checkout() {
+    const message = document.getElementById("checkout-message");
+
+    message.textContent = "Order placed successfully!";
+    message.style.background = "#d4edda";
+    message.style.color = "#155724";
+    message.style.padding = "10px";
+    message.style.borderRadius = "5px";
+    message.style.marginTop = "10px";
+
+    setTimeout(() => {
+        message.textContent = "";
+        message.style.padding = 0;
+        message.style.background = "transparent";
+    }, 3000);
+}
+
+const searchInput = document.getElementById("menu-search");
+
+if (searchInput) {
+    searchInput.addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+        const items = document.querySelectorAll(".menu-card");
+
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+
+            if (text.includes(query)) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const themeToggle = document.getElementById("theme-toggle");
+
+    if (!themeToggle) return;
+
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+
+    themeToggle.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+            themeToggle.textContent = "☀️ Light Mode";
+        } else {
+            localStorage.setItem("theme", "light");
+            themeToggle.textContent = "🌙 Dark Mode";
+        }
+    });
+});
+
+const cartPanel = document.getElementById("cart-panel");
+const cartToggle = document.getElementById("cart-toggle");
+const overlay = document.getElementById("overlay");
+
+function openCart() {
+    cartPanel.classList.add("open");
+    overlay.classList.add("active");
+}
+
+function closeCart() {
+    cartPanel.classList.remove("open");
+    overlay.classList.remove("active");
+}
+
+cartToggle.addEventListener("click", () => {
+    if (cartPanel.classList.contains("open")) {
+        closeCart();
+    } else {
+        openCart();
+    }
+});
+
+overlay.addEventListener("click", closeCart);
+
+document.addEventListener("click", () => {
+    addSound.load();
+    successSound.load();
+    removeSound.load();
+}, { once: true });
+
+document.addEventListener("click", (e) => {
+
+    const target = e.target;
+
+    if (
+        target.tagName === "BUTTON" ||
+        target.classList.contains("btn") ||
+        target.classList.contains("add-to-cart") ||
+        target.id === "checkout-btn" ||
+        target.id === "place-order"
+    ) {
+        clickSound.currentTime = 0;
+        clickSound.play();
+    }
+});
+
+document.addEventListener("click", () => {
+    clickSound.load();
+}, { once: true });

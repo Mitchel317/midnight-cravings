@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Css/style.css">
+    <title>Special Offers - Midnight Cravings</title>
+
+</head>  
+<body>
+    <div id="overlay" class="overlay"></div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-btn">
+        &#9776;
+    </label>
+    
+    <aside class="sidebar">
+        <button id="theme-toggle">🌙 Dark Mode</button><br>
+        <button id="cart-toggle">🛒 Cart</button>
+        <h2>Midnight Cravings Restaurant</h2>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a> </li>
+                <li><a href="menu.html">Menu</a> </li>
+                <li><a href="offers.html">Special Offers</a> </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div id="cart-panel" class="cart-panel">
+            <h2>Cart</h2>
+
+            <ul id="cart-items"></ul>
+
+            <h3>Total: Ksh <span id="total">0</span></h3>
+
+            <div class="cart-summary">
+                Cart Items: <span id="cart-count">0</span>
+            </div>
+
+            <button id="checkout-btn">Checkout</button>
+
+            <div id="checkout-form" style="display:none;">
+                <h3>Checkout</h3>
+
+                <input type="text" id="customer-name" placeholder="Enter your name">
+                <input type="text" id="customer-phone" placeholder="Phone Number">
+                <input type="text" id="customer-location" placeholder="Delivery Location">
+                <button id="place-order">Place Order</button>
+            </div>
+        </div>
+
+        <section id="offers">
+            <h2><u>SPECIAL OFFERS</u></h2>
+            <p>We have tempting offers for our combo deals in different categories!!! </p><br>
+            <div class="offers-grid">
+                <div class="offers-card">
+                    <img src="images/student-combo.jpeg" alt="student combo" class="food-img">
+                    <h3>Student Combo</h3>
+                    <p>Burger + Fries + Soda</p>
+                    <span>Ksh 600</span><br>
+                    <button class="add-to-cart" data-name="Student Combo" data-price="600">Add to Cart</button>
+                </div>
+
+                <div class="offers-card">
+                    <img src="images/midnight-combo.jpeg" alt="midnight combo" class="food-img">
+                    <h3>MIDNIGHT COMBO</h3>
+                    <p>Wings + fries + milkshake</p>
+                    <span>Ksh 600</span><br>
+                    <button class="add-to-cart" data-name="Midnight Combo" data-price="600">Add to Cart</button>
+                </div>
+
+                <div class="offers-card">
+                    <img src="images/quick-bite.jpeg" alt="quick-bite deal" class="food-img">
+                    <h3>QUICK BITE DEAL</h3>
+                    <p>2 Samosas + 2 sausages + soda</p>
+                    <span>Ksh 250</span><br>
+                    <button class="add-to-cart" data-name="Quick-bite Deal" data-price="250">Add to Cart</button>
+                </div>
+            </div><BR>
+            <div class="badge">
+                SAVE 20% ON SPECIAL DESERTS ON WEEKENDS
+            </div>
+
+        </section><hr>
+
+         <section id="about">
+            <h2><u>ABOUT US</u></h2>
+            <P>We are a <em>certified</em> food vendor with <em>exemplary</em> qualifications.<br></P>
+            <p>Midnight Cravings was born from a simple idea — great food shouldn't stop when the sun goes down. Founded in Nairobi, we set out to create a space where bold flavors meet late-night comfort, serving everything from sizzling Nyama Choma platters to crispy loaded burgers, all made fresh to order.</p>
+            <p>We are a certified food vendor operating out of Tom Mboya Avenue, Kenya. Our kitchen is run by passionate cooks who take pride in using fresh, locally sourced ingredients — because we believe good food starts before it hits the plate.</p>
+            <p>Whether you're grabbing a quick bite, treating yourself after a long day, or feeding a group — we've got you covered. One plate at a time.</p>
+            
+        </section><hr>
+        
+        <section id="contact">
+            <h2><u>CONTACT US VIA:</u></h2>
+                
+            <form>
+                <label for="name">Full Name</label><br>
+                <input type="text" id="name" name="name" required><br><br>
+
+                <label for="email">Email Address</label><br>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" rows="5" required></textarea><br>
+
+                <button type="submit">Send Message</button>
+            </form><br>
+            <address>
+                <a href="tel: 0712345678">Call: 0712345678</a> <br>
+                <a href="mailto:midnightcravings@gmail.com">Email us at: midnightcravings@gmail.com</a><br>
+                 Address: Tom mboya avenue, Kenya<br>
+            </address>
+        </section><hr>
+
+        <footer>
+            <p>&copy; 2026 Midnight Cravings. All rights reserved.</p>
+        </footer>
+    </main>
+    <div id="toast" class="toast"></div>
+    <div id="receipt" class="receipt hidden"></div>
+    <script src="JS/script.js"></script>
+
+    <div id="success-modal" class="success-modal">
+        <div class="success-content">
+            <h1>🎉 Order Confirmed!</h1>
+            <p id="success-details"></p>
+
+            <button id="close-success">Continue Shopping</button>
+        </div>
+    </div>
+</body>
+</html>

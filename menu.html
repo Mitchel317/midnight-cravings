@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Css/style.css">
+    <title>Menu - Midnight Cravings</title>
+
+</head>  
+<body>
+    <div id="overlay" class="overlay"></div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-btn">
+        &#9776;
+    </label>
+    <aside class="sidebar">
+        <button id="theme-toggle">🌙 Dark Mode</button>
+        <button id="cart-toggle">🛒 Cart</button>
+        <h2>Midnight Cravings Restaurant</h2>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a> </li>
+                <li><a href="menu.html">Menu</a> </li>
+                <li><a href="offers.html">Special Offers</a> </li>
+            </ul>
+        </nav>
+    </aside>
+<main>
+    <div id="cart-panel" class="cart-panel">
+        <h2>Cart</h2>
+
+        <ul id="cart-items"></ul>
+
+        <h3>Total: Ksh <span id="total">0</span></h3>
+
+        <div class="cart-summary">
+            Cart Items: <span id="cart-count">0</span>
+        </div>
+
+        <button id="checkout-btn">Checkout</button>
+
+        <div id="checkout-form" style="display:none;">
+            <h3>Checkout</h3>
+
+            <input type="text" id="customer-name" placeholder="Enter your name">
+            <input type="text" id="customer-phone" placeholder="Phone Number">
+            <input type="text" id="customer-location" placeholder="Delivery Location">
+            <button id="place-order">Place Order</button>
+        </div>
+    </div>
+
+    <section id="menu">
+        <h2><u>MENU</u></h2>
+
+        <input type="text" id="menu-search" placeholder="Search food">
+
+        <h3><u>STARTERS</u></h3><br>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="images/fries.jpg" alt="crispy-fries" class="food-img">
+                <h4>Crispy Fries</h4>
+                <p>Ksh 100</p>
+                <button class="add-to-cart" data-name="Fries" data-price="100">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/samosa.jpg" alt="beef-samosas" class="food-img">
+                <h4>Samosa (2 pcs)</h4>
+                <p>beef filling</p>
+                <span>Ksh 50</span><br>
+                <button class="add-to-cart" data-name="Samosa" data-price="50" >Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/wings.jpeg" alt="chicken-wings" class="food-img">
+                <h4>Chicken Wings (4 pcs)</h4>
+                <p>Spicy or BBQ glazed wings</p>
+                <span>Ksh 350</span><br>
+                <button class="add-to-cart" data-name="Chicken Wings" data-price="350" >Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/sausage.jpeg" alt="beef-sausages" class="food-img"><br>
+                <h4>Beef Sausages (2 pcs)</h4>
+                <p>Ksh 100</p>
+                <button class="add-to-cart" data-name="sausages" data-price="100">Add to Cart</button>
+            </div>
+        </div><br><br>
+        <hr><br><br>
+                
+        <h3><u>MAIN MEALS</u></h3><br>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="images/chicken-burger.jpg" alt="chicken burger" class="food-img">
+                <h4>Chicken Burger</h4>
+                <p>Grilled Chicken, lettuce, sauce, served with fries</p>
+                <span>Ksh 550</span><br>
+                <button class="add-to-cart" data-name="chicken Burger" data-price="550">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/Beef-burger.jpg" alt="beef burger" class="food-img">
+                <h4>Beef Burger</h4>
+                <p>Juicy beef patty with onions and cheese</p>
+                <span>Ksh 580</span><br>
+                <button class="add-to-cart" data-name="Beef Burger" data-price="580">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pilau.jpg" alt="pilau" class="food-img">
+                <h4>Pilau</h4>
+                <p>Spiced rice served with beef stew</p>
+                <span>Ksh 300</span><br>
+                <button class="add-to-cart" data-name="Pilau" data-price="300">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/nyama-choma.jpg" alt="nyama choma" class="food-img">
+                <h4>Nyama Choma (Small plate)</h4>
+                <p>Grilled meat with kachumbari</p>
+                <span>Ksh 450</span><br>
+                <button class="add-to-cart" data-name="Nyama Choma" data-price="450">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/fried-rice.jpg" alt="fried rice with chicken" class="food-img">
+                <h4>Fried rice with Chicken</h4>
+                <p>stir-fried rice mixed with vegetables and chicken</p>
+                <span>Ksh 450</span><br>
+                <button class="add-to-cart" data-name="Fried Rice" data-price="450">Add to Cart</button>
+            </div>
+        </div><br><br>
+        <hr><br><br>
+
+        <h3><u>DRINKS</u></h3><br>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="images/juice.jpeg" alt="fresh juices" class="food-img">
+                <h4>Fresh juice (Mango/Passion)</h4>
+                <p>Ksh 120</p>
+                <button class="add-to-cart" data-name="Fresh juice" data-price="120">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/soda.jpeg" alt="soda" class="food-img"><br>
+                <h4>Soda (Coke/Fanta/Sprite)</h4>
+                <p>Ksh 80</p>
+                <button class="add-to-cart" data-name="soda" data-price="80">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/shake.jpeg" alt="milkshake" class="food-img">
+                <h4>Milkshake (Vanilla/Strawberry/Chocolate)</h4>
+                <p>Ksh 200</p>
+                <button class="add-to-cart" data-name="Milkshake" data-price="200">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/water.jpeg" alt="bottled water" class="food-img">
+                <h4>Water (500ml)</h4>
+                <p>Ksh 50</p>
+                <button class="add-to-cart" data-name="Water" data-price="50">Add to Cart</button>
+            </div>
+        </div><br><br>
+        <hr><br><br>
+        
+        <h3><u>DESSERTS</u></h3><br>
+        <p><em>(Different flavours are available on different days)</em></p><br>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="images/cake.jpeg" alt="cake slices" class="food-img">
+                <h4>cake slice</h4>
+                <p>Ksh 180</p>
+                <button class="add-to-cart" data-name="cake slice" data-price="180">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/icecream.jpeg" alt="ice cream" class="food-img"><br>
+                <h4>Ice cream (2 scoops)</h4>
+                <p>Ksh 150</p>
+                <button class="add-to-cart" data-name="Ice Cream" data-price="150">Add to Cart</button>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/pancake.jpeg" alt="pancakes" class="food-img"><br>
+                <h4>Pancakes with syrup</h4> 
+                <p>Ksh 200</p>
+                <button class="add-to-cart" data-name="Pancakes" data-price="200">Add to Cart</button>
+            </div>
+        </div>
+    </section><hr>
+
+    <section id="about">
+        <h2><u>ABOUT US</u></h2>
+        <P>We are a <em>certified</em> food vendor with <em>exemplary</em> qualifications.<br></P>
+        <p>Midnight Cravings was born from a simple idea — great food shouldn't stop when the sun goes down. Founded in Nairobi, we set out to create a space where bold flavors meet late-night comfort, serving everything from sizzling Nyama Choma platters to crispy loaded burgers, all made fresh to order.</p>
+        <p>We are a certified food vendor operating out of Tom Mboya Avenue, Kenya. Our kitchen is run by passionate cooks who take pride in using fresh, locally sourced ingredients — because we believe good food starts before it hits the plate.</p>
+        <p>Whether you're grabbing a quick bite, treating yourself after a long day, or feeding a group — we've got you covered. One plate at a time.</p>
+        
+    </section><hr>
+
+    <section id="contact">
+        <h2><u>CONTACT US VIA:</u></h2>
+        
+        <form>
+            <label for="name">Full Name</label><br>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="email">Email Address</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" rows="5" required></textarea><br>
+
+            <button type="submit">Send Message</button>
+        </form><br>
+        <address>
+            <a href="tel: 0712345678">Call: 0712345678</a> <br>
+            <a href="mailto:midnightcravings@gmail.com">Email us at: midnightcravings@gmail.com</a><br>
+            Address: Tom mboya avenue, Kenya<br>
+        </address>
+    </section><hr>
+
+    <footer>
+        <p>&copy; 2026 Midnight Cravings. All rights reserved.</p>
+    </footer>
+</main>
+<div id="toast" class="toast"></div>
+<div id="receipt" class="receipt hidden"></div>
+<script src="JS/script.js"></script>
+
+<div id="success-modal" class="success-modal">
+    <div class="success-content">
+        <h1>🎉 Order Confirmed!</h1>
+        <p id="success-details"></p>
+
+        <button id="close-success">Continue Shopping</button>
+    </div>
+</div>
+
+</body>
+</html>
